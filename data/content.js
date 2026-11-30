@@ -26,9 +26,38 @@ window.TAGS = {
 /* Newest first. `cover` is either { img, alt } or { text } (text badge). */
 window.PUBLICATIONS = [
   {
+    id: 'chemtriage',
+    date: '2026-11-27',
+    updated: '2026-11-30',
+    year: 2026,
+    type: 'preprint',
+    cover: { text: 'ChemTriage' },
+    title: {
+      en: 'ChemTriage: Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models',
+      zh: 'ChemTriage：基于大语言模型的化学合成方案执行前可行性与安全性审查'
+    },
+    authors: [
+      "Zongmin Zhang",
+      "Kexiang Hao",
+      "Xinyi Liu",
+      "Lixue Cheng"
+    ],
+    authorsHtml: '<span class="me">Zongmin Zhang</span>, Kexiang Hao, Xinyi Liu, and Lixue Cheng',
+    venue: {
+      en: 'arXiv preprint arXiv:2611.37553, 2026. Submitted to AI for Science (IOP Publishing).',
+      zh: 'arXiv 预印本 arXiv:2611.37553, 2026。已投稿至 AI for Science (IOP Publishing)。'
+    },
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2611.37553' },
+      { label: 'GitHub', href: 'https://github.com/AI4QC/ChemTriage' }
+    ],
+    tags: ['llm', 'multiAgent', 'chemistry'],
+    bibtex: '@article{zhang2026chemtriage,\n  title={ChemTriage: Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models},\n  author={Zhang, Zongmin and Hao, Kexiang and Liu, Xinyi and Cheng, Lixue},\n  journal={arXiv preprint arXiv:2611.37553},\n  year={2026}\n}'
+  },
+  {
     id: 'adsmind',
     date: '2026-06-18',
-    updated: '2026-11-20',
+    updated: '2026-11-26',
     year: 2026,
     type: 'preprint',
     cover: { img: 'assets/adsmind-logo.webp', alt: 'AdsMind logo' },
@@ -49,8 +78,8 @@ window.PUBLICATIONS = [
     ],
     authorsHtml: '<span class="me">Zongmin Zhang</span>, Yuyang Lou, Bowen Zhang, Junwu Chen, Ryo Kuroki, Xuan Vu Nguyen, Edvin Fako, Lixue Cheng, and Philippe Schwaller',
     venue: {
-      en: 'arXiv preprint arXiv:2606.19152, 2026. Submitted to Machine Learning: Science and Technology (Moderate Revision).',
-      zh: 'arXiv 预印本 arXiv:2606.19152, 2026。已投稿至 Machine Learning: Science and Technology（中修）。'
+      en: 'arXiv preprint arXiv:2606.19152, 2026. Resubmitted to Machine Learning: Science and Technology after moderate revision.',
+      zh: 'arXiv 预印本 arXiv:2606.19152, 2026。完成中修后已返投 Machine Learning: Science and Technology。'
     },
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2606.19152' }],
     tags: ['adsorption', 'multiAgent', 'heterogeneousCatalysis'],
@@ -462,16 +491,6 @@ window.PUBLICATIONS = [
 /* Manuscripts in preparation, in CV order; separate from public preprints. */
 window.MANUSCRIPTS = [
   {
-    id: 'alk-inhibitors',
-    year: 2026,
-    title: {
-      en: 'Bayesian Optimization–Assisted Human–Machine Collaborative Design of ALK L1196M/G1202R Inhibitors',
-      zh: '贝叶斯优化辅助的 ALK L1196M/G1202R 抑制剂人机协同设计'
-    },
-    authorsHtml: 'Yuqi Fang, <span class="me">Zongmin Zhang</span>, Lixue Cheng, Yong Huang',
-    status: { en: 'In preparation, 2026.', zh: '准备中，2026年。' }
-  },
-  {
     id: 'sfmsafetylens',
     year: 2026,
     title: {
@@ -482,13 +501,13 @@ window.MANUSCRIPTS = [
     status: { en: 'In preparation, 2026.', zh: '准备中，2026年。' }
   },
   {
-    id: 'chemtriage',
+    id: 'alk-inhibitors',
     year: 2026,
     title: {
-      en: 'ChemTriage: Matched Records Test How Language Models Turn Chemical Evidence into Decisions',
-      zh: 'ChemTriage：通过匹配记录检验语言模型如何将化学证据转化为决策'
+      en: 'Bayesian Optimization–Assisted Human–Machine Collaborative Design of ALK L1196M/G1202R Inhibitors',
+      zh: '贝叶斯优化辅助的 ALK L1196M/G1202R 抑制剂人机协同设计'
     },
-    authorsHtml: '<span class="me">Zongmin Zhang</span>, Kexiang Hao, Xinyi Liu, Lixue Cheng',
+    authorsHtml: 'Yuqi Fang, <span class="me">Zongmin Zhang</span>, Lixue Cheng, Yong Huang',
     status: { en: 'In preparation, 2026.', zh: '准备中，2026年。' }
   }
 ];
@@ -496,6 +515,27 @@ window.MANUSCRIPTS = [
 /* Newest first. First `newsFeaturedCount` show by default; rest behind "Show more". */
 window.NEWS_FEATURED_COUNT = 4;
 window.NEWS = [
+  {
+    date: { en: 'Nov 30, 2026', zh: '2026年11月30日' },
+    html: {
+      en: 'Our paper <strong>ChemTriage</strong> is now available on <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer">arXiv</a> and submitted to <strong>AI for Science</strong> (IOP Publishing).',
+      zh: '我们的论文 <strong>ChemTriage</strong> 现已在 <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer">arXiv</a> 上线，并已投稿至 <strong>AI for Science</strong>（IOP Publishing）。'
+    }
+  },
+  {
+    date: { en: 'Nov 26, 2026', zh: '2026年11月26日' },
+    html: {
+      en: 'Our paper <strong>AdsMind</strong> (<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>) has been resubmitted to <strong>Machine Learning: Science and Technology</strong> after moderate revision.',
+      zh: '我们的论文 <strong>AdsMind</strong>（<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>）已完成中修并返投 <strong>Machine Learning: Science and Technology</strong>。'
+    }
+  },
+  {
+    date: { en: 'Nov 2026', zh: '2026年11月' },
+    html: {
+      en: 'Received the <strong>Outstanding Volunteer Award</strong> from the <strong>Hong Kong Tsingtao Association (HKQDA)</strong>.',
+      zh: '荣获<strong>香港青岛同乡联谊会（HKQDA）优秀义工奖</strong>。'
+    }
+  },
   {
     date: { en: 'Nov 20, 2026', zh: '2026年11月20日' },
     html: {
@@ -867,6 +907,21 @@ window.HONORS = {
     },
     {
       "title": {
+        "en": "Hong Kong Tsingtao Association (HKQDA)",
+        "zh": "香港青岛同乡联谊会（HKQDA）"
+      },
+      "items": [
+        {
+          "date": { "en": "Nov 2026", "zh": "2026年11月" },
+          "text": {
+            "en": "Outstanding Volunteer Award",
+            "zh": "优秀义工奖"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
         "en": "5th National University Students’ Data Analysis Popular Science Knowledge Competition (Theory Track)",
         "zh": "第五届全国大学生数据分析科普竞赛系列活动"
       },
@@ -940,12 +995,12 @@ window.ACTIVITIES = {
       "zh": "学生代表，香港科技大学工学院内地招生活动高考面试交流分享。"
     },
     {
-      "en": "Student Member of ACS, RSC, and CCS (Chemistry). Student Member of IEEE, ACM, CCF, and HKCS (Computer Science).",
-      "zh": "学生会员：美国化学会（ACS）、英国皇家化学学会（RSC）、中国化学会（CCS）（化学方向）。电气电子工程师学会（IEEE）、美国计算机学会（ACM）、中国计算机学会（CCF）、香港电脑学会（HKCS）（计算机方向）。"
+      "en": "Student Member of ACS, RSC, and CCS (Chemistry). Student Member of IEEE, ACM, CCF, and HKCS (Computer Science). Associate Member of IOP (Physics).",
+      "zh": "学生会员：美国化学会（ACS）、英国皇家化学学会（RSC）、中国化学会（CCS）（化学方向）。电气电子工程师学会（IEEE）、美国计算机学会（ACM）、中国计算机学会（CCF）、香港电脑学会（HKCS）（计算机方向）。副会员：英国物理学会（IOP）（物理方向）。"
     },
     {
-      "en": "Member & Participant, Hong Kong Tsingtao Association (HKQDA), HKUST MSSSUG, and CSSA Lausanne.",
-      "zh": "成员与参与者：香港青岛同乡联谊会 (HKQDA)、香港科技大学内地学生学者联谊会 (MSSSUG)、洛桑中国学者学生联谊会 (CSSA Lausanne)。"
+      "en": "Youth Member & Volunteer, Hong Kong Tsingtao Association (HKQDA). Member & Participant, HKUST MSSSUG and CSSA Lausanne.",
+      "zh": "青年会员与义工：香港青岛同乡联谊会 (HKQDA)。成员与参与者：香港科技大学内地学生学者联谊会 (MSSSUG)、洛桑中国学者学生联谊会 (CSSA Lausanne)。"
     }
   ],
   "teaching": [
@@ -976,16 +1031,16 @@ window.ACTIVITIES = {
       "zh": "英文：专业工作熟练度 (高考英语: 142/150)。"
     },
     {
-      "en": "Japanese: approximately JLPT N3 level.",
-      "zh": "日语：约相当于 JLPT N3 水平。"
+      "en": "Cantonese: limited working proficiency.",
+      "zh": "中文 (广东话)：有限工作熟练度。"
     },
     {
-      "en": "French: CEFR A1 (certified by the EPFL Language Centre).",
-      "zh": "法语：CEFR A1（获 EPFL 语言中心认证）。"
+      "en": "Japanese: limited working proficiency (approximately JLPT N3 level).",
+      "zh": "日语：有限工作熟练度（约相当于 JLPT N3 水平）。"
     },
     {
-      "en": "Cantonese: elementary proficiency.",
-      "zh": "中文 (广东话)：初级熟练度。"
+      "en": "French: elementary proficiency (CEFR A1, certified by the EPFL Language Centre).",
+      "zh": "法语：初级熟练度（CEFR A1，获 EPFL 语言中心认证）。"
     }
   ]
 };
