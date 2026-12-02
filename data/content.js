@@ -692,7 +692,7 @@ window.EDUCATION = [
       "zh": "2025年9月 - 2026年2月"
     },
     "title": {
-      "en": "HKUST SENG Undergraduate Outbound Exchange Student, École polytechnique fédérale de Lausanne (EPFL), School of Computer and Communication Sciences (IC), Lausanne, Switzerland.",
+      "en": "HKUST SENG Undergraduate Outbound Exchange Student, École Polytechnique Fédérale de Lausanne (EPFL), School of Computer and Communication Sciences (IC), Lausanne, Switzerland.",
       "zh": "香港科技大学工学院本科境外交换生，瑞士洛桑联邦理工学院 (EPFL)，计算机与通信科学学院 (IC)，瑞士洛桑。"
     }
   },
@@ -846,21 +846,6 @@ window.HONORS = {
     },
     {
       "title": {
-        "en": "HKUST UROP Support Grant (HK$24,375)",
-        "zh": "香港科技大学 UROP Support Grant（HK$24,375）"
-      },
-      "items": [
-        {
-          "date": { "en": "AY 2026/27", "zh": "2026-2027学年" },
-          "text": {
-            "en": "Joint application with Prof. Lixue Cheng for “A Multi-Agent Adversarial Framework for Safety Alignment in Chemical Synthesis” (ChemTriage).",
-            "zh": "与程立雪教授联合申请，资助项目“A Multi-Agent Adversarial Framework for Safety Alignment in Chemical Synthesis”（ChemTriage）。"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
         "en": "2026 Tai Shan Student Scholarship (Tai Shan Student Foundation)",
         "zh": "2026年度「泰山学子奖学金」（泰山学子基金）"
       },
@@ -870,6 +855,21 @@ window.HONORS = {
           "text": {
             "en": "Bronze Award",
             "zh": "铜奖"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "HKUST UROP Support Grant (HK$24,375)",
+        "zh": "香港科技大学 UROP Support Grant（HK$24,375）"
+      },
+      "items": [
+        {
+          "date": { "en": "AY 2026/27", "zh": "2026-2027学年" },
+          "text": {
+            "en": "Joint application with Prof. Lixue Cheng for “A Multi-Agent Adversarial Framework for Safety Alignment in Chemical Synthesis” (ChemTriage).",
+            "zh": "与程立雪教授联合申请，资助项目“A Multi-Agent Adversarial Framework for Safety Alignment in Chemical Synthesis”（ChemTriage）。"
           }
         }
       ]
@@ -987,6 +987,10 @@ window.ACTIVITIES = {
       "zh": "共同创始人兼副主席，香港科技大学人工智能化学社（化学系下属之由学生领导的学术社区）。"
     },
     {
+      "en": "Research Leadership & Mentoring, AI4PhysSci Lab, HKUST: mentored two Vietnamese Chemistry undergraduates in a summer AI for Medicinal Chemistry UROP and two CSE undergraduates on SFMSafetyLens, Jun 2026 - Present.",
+      "zh": "科研指导与带教，香港科技大学 AI4PhysSci Lab：指导两名越南化学本科生开展暑期药物化学人工智能 UROP 项目，并带领两名 CSE 本科生推进 SFMSafetyLens 研究，2026年6月至今。"
+    },
+    {
       "en": "Team Leader, Open Scientific Intelligence (OSI) Hackathon [Project: SciExchange], Oct 2026.",
       "zh": "Open Scientific Intelligence（OSI）黑客松队长，项目：SciExchange，2026年10月。"
     },
@@ -1009,8 +1013,8 @@ window.ACTIVITIES = {
       "zh": "本科生助教 (UGTA)，香港科技大学计算机科学及工程学系编程研习坊，2024年秋季、2026年春季及2026年秋季学期。"
     },
     {
-      "en": "UGTA, HKUST COMP2011 Programming with C++, Spring 2025.",
-      "zh": "本科生助教 (UGTA)，香港科技大学 COMP2011 C++程序设计，2025年春季学期。"
+      "en": "UGTA, HKUST COMP 2011: Programming with C++, Spring 2025.",
+      "zh": "本科生助教 (UGTA)，香港科技大学 COMP 2011 C++程序设计，2025年春季学期。"
     }
   ],
   "techStack": [
@@ -1046,6 +1050,19 @@ window.ACTIVITIES = {
 };
 
 window.PROJECTS = [
+  {
+    "title": "ChemTriage",
+    "desc": {
+      "en": "A requirement-ledger workflow with monotone early stopping and selective verification for pre-execution feasibility and safety review of chemical synthesis plans.",
+      "zh": "一个结合单调早停与选择性核验的需求账本工作流，用于化学合成方案执行前的可行性与安全性审查。"
+    },
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/AI4QC/ChemTriage"
+      }
+    ]
+  },
   {
     "title": "AdsMind",
     "desc": {
