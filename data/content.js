@@ -31,7 +31,7 @@ window.PUBLICATIONS = [
     updated: '2026-11-30',
     year: 2026,
     type: 'preprint',
-    cover: { text: 'ChemTriage' },
+    cover: { img: 'assets/chemtriage-logo.webp', alt: 'ChemTriage logo' },
     title: {
       en: 'ChemTriage: Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models',
       zh: 'ChemTriage：基于大语言模型的化学合成方案执行前可行性与安全性审查'
