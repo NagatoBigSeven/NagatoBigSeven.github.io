@@ -91,7 +91,7 @@ window.PUBLICATIONS = [
   {
     id: 'catdt',
     date: '2026-06-04',
-    updated: '2026-11-17',
+    updated: '2026-10-24',
     year: 2026,
     type: 'preprint',
     cover: { text: 'CatDT' },
@@ -560,6 +560,13 @@ window.NEWS = [
     }
   },
   {
+    date: { en: 'Oct 24, 2026', zh: '2026年10月24日' },
+    html: {
+      en: 'Our paper <strong>CatDT</strong> (<a href="https://arxiv.org/abs/2606.05050" target="_blank" rel="noopener noreferrer">arXiv</a>) has been resubmitted to <strong>Nature Communications</strong> after major revision.',
+      zh: '我们的论文 <strong>CatDT</strong>（<a href="https://arxiv.org/abs/2606.05050" target="_blank" rel="noopener noreferrer">arXiv</a>）已完成大修并返投 <strong>Nature Communications</strong>。'
+    }
+  },
+  {
     date: { en: 'Oct 21-22, 2026', zh: '2026年10月21-22日' },
     html: {
       en: 'Team Leader, <strong>Open Scientific Intelligence (OSI) Hackathon</strong> [Project: <a href="https://github.com/Nine-Three-Cattery/SciExchange" target="_blank" rel="noopener noreferrer">SciExchange</a>].',
@@ -578,6 +585,13 @@ window.NEWS = [
     html: {
       en: 'Awarded the <strong>HKSAR Government Scholarship Fund - Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China-APEC Scholarship</strong> for the 3rd consecutive year.',
       zh: '连续第三年获得<strong>香港特别行政区政府卓越表现奖学金</strong>及<strong>中国香港－亚太经合组织奖学金</strong>。'
+    }
+  },
+  {
+    date: { en: 'Aug 11, 2026', zh: '2026年8月11日' },
+    html: {
+      en: 'Our paper <strong>CatDT</strong> (<a href="https://arxiv.org/abs/2606.05050" target="_blank" rel="noopener noreferrer">arXiv</a>) was submitted to <strong>Nature Communications</strong>.',
+      zh: '我们的论文 <strong>CatDT</strong>（<a href="https://arxiv.org/abs/2606.05050" target="_blank" rel="noopener noreferrer">arXiv</a>）已投稿至 <strong>Nature Communications</strong>。'
     }
   },
   {
