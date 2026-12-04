@@ -57,7 +57,7 @@ window.PUBLICATIONS = [
   {
     id: 'adsmind',
     date: '2026-06-18',
-    updated: '2026-11-26',
+    updated: '2026-12-04',
     year: 2026,
     type: 'preprint',
     cover: { img: 'assets/adsmind-logo.webp', alt: 'AdsMind logo' },
@@ -525,6 +525,13 @@ window.MANUSCRIPTS = [
 window.NEWS_FEATURED_COUNT = 4;
 window.NEWS = [
   {
+    date: { en: 'Dec 4, 2026', zh: '2026年12月4日' },
+    html: {
+      en: 'Our paper <strong>AdsMind</strong> (<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>) has been resubmitted to <strong>Machine Learning: Science and Technology</strong> after moderate revision.',
+      zh: '我们的论文 <strong>AdsMind</strong>（<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>）已完成中修并返投 <strong>Machine Learning: Science and Technology</strong>。'
+    }
+  },
+  {
     date: { en: 'Nov 30, 2026', zh: '2026年11月30日' },
     html: {
       en: 'Our paper <strong>ChemTriage</strong> is now available on <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer">arXiv</a> and submitted to <strong>AI for Science</strong> (IOP Publishing).',
@@ -536,13 +543,6 @@ window.NEWS = [
     html: {
       en: 'Received the <strong>Outstanding Volunteer Award</strong> from the <strong>Hong Kong Tsingtao Association (HKQDA)</strong>.',
       zh: '荣获<strong>香港青岛同乡联谊会（HKQDA）优秀义工奖</strong>。'
-    }
-  },
-  {
-    date: { en: 'Nov 26, 2026', zh: '2026年11月26日' },
-    html: {
-      en: 'Our paper <strong>AdsMind</strong> (<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>) has been resubmitted to <strong>Machine Learning: Science and Technology</strong> after moderate revision.',
-      zh: '我们的论文 <strong>AdsMind</strong>（<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>）已完成中修并返投 <strong>Machine Learning: Science and Technology</strong>。'
     }
   },
   {
@@ -578,6 +578,13 @@ window.NEWS = [
     html: {
       en: 'Awarded the <strong>HKSAR Government Scholarship Fund - Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China-APEC Scholarship</strong> for the 3rd consecutive year.',
       zh: '连续第三年获得<strong>香港特别行政区政府卓越表现奖学金</strong>及<strong>中国香港－亚太经合组织奖学金</strong>。'
+    }
+  },
+  {
+    date: { en: 'Jul 6, 2026', zh: '2026年7月6日' },
+    html: {
+      en: 'Our paper <strong>AdsMind</strong> (<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>) was submitted to <strong>Machine Learning: Science and Technology</strong>.',
+      zh: '我们的论文 <strong>AdsMind</strong>（<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>）已投稿至 <strong>Machine Learning: Science and Technology</strong>。'
     }
   },
   {
