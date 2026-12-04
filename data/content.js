@@ -574,6 +574,13 @@ window.NEWS = [
     }
   },
   {
+    date: { en: 'Sep 18, 2026', zh: '2026年9月18日' },
+    html: {
+      en: 'Our paper <strong>CatDT</strong> (<a href="https://arxiv.org/abs/2606.05050" target="_blank" rel="noopener noreferrer">arXiv</a>) received a <strong>Major Revision</strong> decision from <strong>Nature Communications</strong>.',
+      zh: '我们的论文 <strong>CatDT</strong>（<a href="https://arxiv.org/abs/2606.05050" target="_blank" rel="noopener noreferrer">arXiv</a>）收到 <strong>Nature Communications</strong> 编辑部的大修决定。'
+    }
+  },
+  {
     date: { en: 'Sep 1, 2026', zh: '2026年9月1日' },
     html: {
       en: 'Co-founded the <strong>HKUST AI for Chemistry Club</strong> as <strong>Vice President (VP)</strong>, a student-led academic community under the Department of Chemistry.',
