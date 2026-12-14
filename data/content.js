@@ -28,6 +28,7 @@ window.TAGS = {
 window.PUBLICATIONS = [
   {
     id: 'chemtriage',
+    soleFirstAuthor: true,
     date: '2026-11-27',
     updated: '2026-12-14',
     year: 2026,
@@ -52,11 +53,12 @@ window.PUBLICATIONS = [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2611.37553' },
       { label: 'GitHub', href: 'https://github.com/AI4QC/ChemTriage' }
     ],
-    tags: ['labSafety', 'llm', 'multiAgent'],
+    tags: ['labSafety', 'chemistry', 'llm', 'multiAgent'],
     bibtex: '@article{zhang2026chemtriage,\n  title={ChemTriage: Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models},\n  author={Zhang, Zongmin and Hao, Kexiang and Liu, Xinyi and Cheng, Lixue},\n  journal={arXiv preprint arXiv:2611.37553},\n  year={2026}\n}'
   },
   {
     id: 'adsmind',
+    soleFirstAuthor: true,
     date: '2026-06-17',
     updated: '2026-12-14',
     year: 2026,
@@ -591,7 +593,7 @@ window.NEWS = [
   {
     date: { en: 'AY 2026/27', zh: '2026-2027学年' },
     html: {
-      en: 'Awarded the <strong>HKSAR Government Scholarship Fund - Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China-APEC Scholarship</strong> for the 3rd consecutive year.',
+      en: 'Awarded the <strong>Hong Kong Special Administrative Region Government Scholarship Fund – Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China – Asia-Pacific Economic Cooperation Scholarship</strong> for the 3rd consecutive year.',
       zh: '连续第三年获得<strong>香港特别行政区政府卓越表现奖学金</strong>及<strong>中国香港－亚太经合组织奖学金</strong>。'
     }
   },
@@ -654,14 +656,14 @@ window.NEWS = [
   {
     date: { en: 'AY 2025/26', zh: '2025-2026学年' },
     html: {
-      en: 'Awarded the <strong>HKSAR Government Scholarship Fund - Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China-APEC Scholarship</strong> for the 2nd consecutive year. Also received the <strong>Reaching Out Award (ROA)</strong>.',
+      en: 'Awarded the <strong>Hong Kong Special Administrative Region Government Scholarship Fund – Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China – Asia-Pacific Economic Cooperation Scholarship</strong> for the 2nd consecutive year. Also received the <strong>Reaching Out Award (ROA)</strong>.',
       zh: '连续第二年获得<strong>香港特别行政区政府卓越表现奖学金</strong>及<strong>中国香港－亚太经合组织奖学金</strong>。同时获得<strong>香港特别行政区政府外展体验奖（ROA）</strong>。'
     }
   },
   {
     date: { en: 'AY 2024/25', zh: '2024-2025学年' },
     html: {
-      en: 'Awarded the <strong>HKSAR Government Scholarship Fund - Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China-APEC Scholarship</strong> for the first time.',
+      en: 'Awarded the <strong>Hong Kong Special Administrative Region Government Scholarship Fund – Scholarship for Outstanding Performance</strong> and <strong>Hong Kong, China – Asia-Pacific Economic Cooperation Scholarship</strong> for the first time.',
       zh: '首次获得<strong>香港特别行政区政府卓越表现奖学金</strong>及<strong>中国香港－亚太经合组织奖学金</strong>。'
     }
   }
@@ -845,7 +847,7 @@ window.HONORS = {
   "scholarships": [
     {
       "title": {
-        "en": "HKSAR Government Scholarship Fund – Scholarship for Outstanding Performance (HK$80,000 p.a.) and Hong Kong, China–Asia-Pacific Economic Cooperation Scholarship",
+        "en": "Hong Kong Special Administrative Region Government Scholarship Fund – Scholarship for Outstanding Performance (HK$80,000 per year) and Hong Kong, China – Asia-Pacific Economic Cooperation Scholarship",
         "zh": "香港特别行政区政府卓越表现奖学金（每年HK$80,000）及中国香港－亚太经合组织奖学金"
       },
       "items": [
@@ -876,7 +878,7 @@ window.HONORS = {
         {
           "date": { "en": "AY 2025/26", "zh": "2025-2026学年" },
           "text": {
-            "en": "HKSAR Government Scholarship Fund - Reaching Out Award (ROA)",
+            "en": "Hong Kong Special Administrative Region Government Scholarship Fund – Reaching Out Award (ROA)",
             "zh": "香港特别行政区政府外展体验奖（ROA）"
           }
         }

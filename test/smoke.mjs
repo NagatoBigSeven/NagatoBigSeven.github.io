@@ -123,6 +123,30 @@ try {
   check('each publication has an expandable BibTeX disclosure with unambiguous icons', (await q("(function(){var ds=document.querySelectorAll('#pub-list details.bibtex');return ds.length===4 && [].every.call(ds,function(d){var p=d.querySelector('.bibtex-text');var s=d.querySelector('.bibtex-summary');var c=d.querySelector('.bibtex-copy');return !!p && p.textContent.trim().indexOf('@')===0 && !!s.querySelector('.bibtex-toggle-icon') && !s.querySelector('.bibtex-copy-icon') && !!c.querySelector('.bibtex-copy-icon') && !!c.querySelector('.bibtex-copy-label');});})()")) === true);
   check('news rendered (all 20 items, 16 behind show-more)', (await q("document.querySelectorAll('#news-list .news-item').length===20 && document.querySelectorAll('#news-list .news-hidden').length===16")) === true);
   check('topic filter shows only matching papers', (await q("(function(){var b=document.querySelector('#pub-filters [data-filter=\\\"digitalTwin\\\"]');if(!b)return -1;b.click();var vis=[].filter.call(document.querySelectorAll('#pub-list .publication-card'),function(c){return c.style.display!=='none';}).length;var all=document.querySelector('#pub-filters [data-filter=\\\"all\\\"]');if(all)all.click();return vis;})()")) === 1);
+  check('ChemTriage appears under Chemistry and Laboratory Safety', await q(`(() => {
+    const filter = name => document.querySelector('#pub-filters [data-filter="' + name + '"]').click();
+    const matches = ['chemistry', 'labSafety'].every(name => {
+      filter(name);
+      return document.getElementById('paper-chemtriage').offsetWidth > 0;
+    });
+    filter('all');
+    return matches;
+  })()`));
+  check('both languages mark sole first authorship only on ChemTriage and AdsMind', await q(`(() => {
+    const toggle = document.getElementById('lang-toggle');
+    function matches() {
+      const label = document.documentElement.lang === 'zh' ? '独立第一作者' : 'Sole first author';
+      const cards = ['chemtriage', 'adsmind'].map(id => document.getElementById('paper-' + id));
+      return document.querySelectorAll('.author-role').length === 2 &&
+        cards.every(card => card.querySelector('.author-role')?.textContent === label) &&
+        cards[0].querySelector('.authors').textContent.includes('Zongmin Zhang, Kexiang Hao,');
+    }
+    const first = matches();
+    toggle.click();
+    const second = matches();
+    toggle.click();
+    return first && second;
+  })()`));
   check('both languages show the original profile, five interests and the Hackathon preprint', await q(`(() => {
     const toggle = document.getElementById('lang-toggle');
     function matches() {

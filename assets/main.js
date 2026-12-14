@@ -938,11 +938,14 @@ if (window.innerWidth > 768) {
         var d = tagDefs[id];
         return '<span class="tag">' + esc(d ? pick(d, lang) : id) + '</span>';
       }).join('\n');
+      var role = p.soleFirstAuthor
+        ? '<span class="author-role">' + t('Sole first author', '独立第一作者', lang) + '</span> '
+        : '';
       return '<article id="paper-' + attr(p.id) + '" class="publication-card" data-tags="' + attr((p.tags || []).join(' ')) + '">' +
         '<div class="publication-cover-wrap">' + cover + '</div>' +
         '<div class="paper-content">' +
           '<h3 class="item-title">' + title + '</h3>' +
-          '<div class="authors">' + (p.authorsHtml || '') + '</div>' +
+          '<div class="authors">' + role + (p.authorsHtml || '') + '</div>' +
           '<div class="muted">' + esc(pick(p.venue, lang)) + '</div>' +
           '<div class="mini-links">' + links + bib + '</div>' +
           '<div class="paper-topics">' + tags + '</div>' +
@@ -1110,6 +1113,17 @@ if (window.innerWidth > 768) {
       applyFilter();
     });
   }
+
+  // Reveal a paper opened via a fragment link even if a topic filter hid it.
+  window.addEventListener('hashchange', function () {
+    if (activeFilter === 'all' || !location.hash.startsWith('#paper-')) return;
+    var paper = document.getElementById(location.hash.slice(1));
+    if (paper && paper.style.display === 'none') {
+      activeFilter = 'all';
+      applyFilter();
+      paper.scrollIntoView();
+    }
+  });
 
   // News "show more / show less".
   var newsToggle = document.getElementById('news-toggle');
