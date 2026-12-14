@@ -122,7 +122,7 @@ function hideWaifu() {
   if (waifuEl) waifuEl.style.display = 'none';
 }
 
-var suffix = window.location.protocol === 'file:' ? '' : '?v=20261024-4';
+var suffix = window.location.protocol === 'file:' ? '' : '?v=20261214-1';
 
 if (window.innerWidth > 768) {
   // CSS must be applied before Live2D measures and paints the canvas.
@@ -866,7 +866,7 @@ if (window.innerWidth > 768) {
   function arxivIdOf(p) {
     var href = (p.links && p.links[0] && p.links[0].href) || '';
     var m = href.match(/arxiv\.org\/abs\/([^?#/]+)/i);
-    return m ? m[1] : '';
+    return m ? m[1].replace(/v\d+$/, '') : '';
   }
 
   var BIBTEX_TOGGLE_SVG =
@@ -878,11 +878,36 @@ if (window.innerWidth > 768) {
     '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 
   function applyFilter() {
+    document.querySelectorAll('#pub-filters .pub-filter').forEach(function (button) {
+      var active = button.dataset.filter === activeFilter;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
     var cards = document.querySelectorAll('#pub-list .publication-card');
     Array.prototype.forEach.call(cards, function (card) {
       var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
       var show = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
       card.style.display = show ? '' : 'none';
+    });
+  }
+
+  // Keep an open BibTeX disclosure and the selected filter intact when counts arrive.
+  function renderCitationCounts(lang) {
+    (window.PUBLICATIONS || []).forEach(function (paper) {
+      var links = document.querySelector('#paper-' + paper.id + ' .mini-links');
+      var count = citationMap[arxivIdOf(paper)];
+      if (!links || !count || links.querySelector('.cite-badge')) return;
+      var source = citationMap._meta;
+      var badge = document.createElement('a');
+      badge.className = 'cite-badge';
+      badge.textContent = t('Cited by ' + count, '被引用 ' + count + ' 次', lang);
+      if (source && source.profile) {
+        badge.href = source.profile;
+        badge.target = '_blank';
+        badge.rel = 'noopener noreferrer';
+        badge.title = source.source + ' · ' + source.verified;
+      }
+      links.insertBefore(badge, links.querySelector('.bibtex'));
     });
   }
 
@@ -900,30 +925,29 @@ if (window.innerWidth > 768) {
       var links = (p.links || []).map(function (l) {
         return '<a class="mini-link" href="' + attr(l.href) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '</a>';
       }).join('\n');
+      var title = esc(pick(p.title, lang));
+      if (p.links && p.links.length) {
+        title = '<a href="' + attr(p.links[0].href) + '" target="_blank" rel="noopener noreferrer">' + title + '</a>';
+      }
       var bib = p.bibtex
         ? '<details class="bibtex"><summary class="bibtex-summary"><span>BibTeX</span>' + BIBTEX_TOGGLE_SVG + '</summary>' +
             '<div class="bibtex-body"><pre class="bibtex-text">' + esc(p.bibtex) + '</pre>' +
             '<button class="bibtex-copy" type="button">' + BIBTEX_COPY_SVG + '<span class="bibtex-copy-label">' + t('Copy', '复制', lang) + '</span></button></div></details>'
         : '';
-      var cites = citationMap[arxivIdOf(p)];
-      var cite = (cites && cites > 0)
-        ? '<span class="cite-badge">' + esc(t('Cited by ' + cites, '被引用 ' + cites + ' 次', lang)) + '</span>'
-        : '';
       var tags = (p.tags || []).map(function (id) {
         var d = tagDefs[id];
         return '<span class="tag">' + esc(d ? pick(d, lang) : id) + '</span>';
       }).join('\n');
-      return '<div class="publication-card" data-tags="' + attr((p.tags || []).join(' ')) + '">' +
+      return '<article id="paper-' + attr(p.id) + '" class="publication-card" data-tags="' + attr((p.tags || []).join(' ')) + '">' +
         '<div class="publication-cover-wrap">' + cover + '</div>' +
-        '<div>' +
-          '<div class="item-title">' + esc(pick(p.title, lang)) + '</div>' +
+        '<div class="paper-content">' +
+          '<h3 class="item-title">' + title + '</h3>' +
           '<div class="authors">' + (p.authorsHtml || '') + '</div>' +
           '<div class="muted">' + esc(pick(p.venue, lang)) + '</div>' +
-          '<div class="mini-links">' + links + (cite ? '\n' + cite : '') + '</div>' +
-          (bib || '') +
-          tags +
+          '<div class="mini-links">' + links + bib + '</div>' +
+          '<div class="paper-topics">' + tags + '</div>' +
         '</div>' +
-      '</div>';
+      '</article>';
     }).join('\n');
 
     if (filters) {
@@ -932,10 +956,11 @@ if (window.innerWidth > 768) {
       var keys = Object.keys(used);
       // Only show the filter bar when there is more than one topic to choose.
       if (keys.length > 1) {
-        var chips = ['<button class="pub-filter' + (activeFilter === 'all' ? ' active' : '') + '" data-filter="all">' + t('All', '全部', lang) + '</button>'];
+        filters.setAttribute('aria-label', t('Filter publications by topic', '按主题筛选论文', lang));
+        var chips = ['<button class="pub-filter" data-filter="all">' + t('All', '全部', lang) + '</button>'];
         Object.keys(tagDefs).forEach(function (id) {
           if (!used[id]) return;
-          chips.push('<button class="pub-filter' + (activeFilter === id ? ' active' : '') + '" data-filter="' + attr(id) + '">' + esc(pick(tagDefs[id], lang)) + '</button>');
+          chips.push('<button class="pub-filter" data-filter="' + attr(id) + '">' + esc(pick(tagDefs[id], lang)) + '</button>');
         });
         filters.innerHTML = chips.join('\n');
         filters.hidden = false;
@@ -945,6 +970,7 @@ if (window.innerWidth > 768) {
       }
     }
     applyFilter();
+    renderCitationCounts(lang);
   }
 
   function renderManuscripts(lang) {
@@ -1066,6 +1092,7 @@ if (window.innerWidth > 768) {
 
   function renderSiteContent(lang) {
     lang = lang || getLang();
+    document.getElementById('top-nav').setAttribute('aria-label', t('Primary navigation', '主要导航', lang));
     renderNews(lang);
     renderPublications(lang);
     renderManuscripts(lang);
@@ -1080,12 +1107,20 @@ if (window.innerWidth > 768) {
       var b = e.target.closest ? e.target.closest('.pub-filter') : null;
       if (!b) return;
       activeFilter = b.getAttribute('data-filter') || 'all';
-      Array.prototype.forEach.call(filterBar.querySelectorAll('.pub-filter'), function (x) {
-        x.classList.toggle('active', x === b);
-      });
       applyFilter();
     });
   }
+
+  // An in-page link can target a paper currently hidden by a topic filter.
+  document.querySelector('.hero').addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#paper-"]');
+    if (!link || activeFilter === 'all') return;
+    var paper = document.getElementById(link.hash.slice(1));
+    if (paper && paper.style.display === 'none') {
+      activeFilter = 'all';
+      applyFilter();
+    }
+  });
 
   // News "show more / show less".
   var newsToggle = document.getElementById('news-toggle');
@@ -1096,8 +1131,10 @@ if (window.innerWidth > 768) {
         item.style.display = newsExpanded ? 'flex' : 'none';
       });
       newsToggle.setAttribute('data-i18n', newsExpanded ? 'news.showLess' : 'news.showMore');
-      newsToggle.textContent = t('Show more', '展开更多', getLang());
-      if (newsExpanded) newsToggle.textContent = t('Show less', '收起', getLang());
+      newsToggle.setAttribute('aria-expanded', String(newsExpanded));
+      newsToggle.textContent = newsExpanded
+        ? t('Show less', '收起', getLang())
+        : t('Show more', '展开更多', getLang());
     });
   }
 
@@ -1147,11 +1184,14 @@ if (window.innerWidth > 768) {
   }
 
   // Load static citation counts (same-origin; no per-visitor API calls / CORS).
-  // Re-renders publications so any "Cited by N" badges appear once data exists.
   function loadCitations() {
     fetch('data/citations.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (m) { if (m && typeof m === 'object') { citationMap = m; renderPublications(getLang()); } })
+      .then(function (m) {
+        if (!m || typeof m !== 'object') return;
+        citationMap = m;
+        renderCitationCounts(getLang());
+      })
       .catch(function () { /* offline / file:// — badges simply don't show */ });
   }
   renderSiteContent(getLang());
@@ -1311,7 +1351,7 @@ if (window.innerWidth > 768) {
   }
 
   // Load i18n data
-  fetch('i18n.json?v=20261124-1')
+  fetch('i18n.json?v=20261214-1')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       i18nData = data;

@@ -1207,7 +1207,8 @@ Lab: AI4PhysSci Lab (Supervisor: Prof. Lixue Cheng).
 `);
     } else if (command === 'cv') {
         responseLine.textContent = isZh ? "正在新标签页中打开张宗民的简历..." : "Opening Zongmin Zhang's CV in a new tab...";
-        window.open('assets/CV_Zongmin.pdf', '_blank');
+        const cv = document.querySelector('.hero a[download]');
+        window.open(cv.href, '_blank', 'noopener');
     } else if (command === 'waifu') {
         const msg = args.slice(1).join(' ');
         if (!msg) {

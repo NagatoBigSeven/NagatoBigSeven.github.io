@@ -26,6 +26,7 @@ html.effects-lite #research-float-layer {
 
 :root {
   /* Light Mode Design Tokens */
+  --on-link: #fff;
   --bg-gradient: radial-gradient(circle at 10% 20%, rgba(240, 244, 255, 0.8) 0%, transparent 45rem),
                  radial-gradient(circle at 90% 80%, rgba(255, 244, 240, 0.8) 0%, transparent 45rem),
                  linear-gradient(180deg, #f8f9fa 0%, #f3f5f8 50%, #ebedf2 100%);
@@ -70,6 +71,7 @@ html.effects-lite #research-float-layer {
 
 [data-theme="dark"] {
   /* Dark Mode Design Tokens */
+  --on-link: #0d131f;
   --bg-gradient: radial-gradient(circle at 10% 20%, rgba(30, 41, 59, 0.25) 0%, transparent 50rem),
                  radial-gradient(circle at 90% 80%, rgba(15, 23, 42, 0.35) 0%, transparent 50rem),
                  linear-gradient(180deg, #090d16 0%, #0d131f 50%, #080a10 100%);
@@ -114,6 +116,7 @@ html.effects-lite #research-float-layer {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
   color-scheme: light dark;
 }
 
@@ -149,8 +152,7 @@ body {
   .nagato-cursor .timeline-title,
   .nagato-cursor .news-text,
   .nagato-cursor .muted,
-  .nagato-cursor .authors,
-  .nagato-cursor .section-note {
+  .nagato-cursor .authors {
     cursor: url("assets/cursors/nagato/text-32.png") 4 8,
             text;
   }
@@ -208,7 +210,7 @@ body {
 .container {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 40px 24px 60px;
+  padding: 24px 24px 60px;
   position: relative;
   z-index: 1;
 }
@@ -378,7 +380,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   color: var(--muted);
   font-size: 14.5px;
   font-family: 'Outfit', sans-serif;
@@ -479,12 +481,32 @@ body {
 /* Hero Section */
 .hero {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "heading photo"
+    "about   photo"
+    "links   links";
+  gap: 18px 48px;
   align-items: center;
 }
 
+.hero-heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+.hero .about-line {
+  grid-area: about;
+  align-self: start;
+}
+
+.hero .links {
+  grid-area: links;
+}
+
+
 .profile-photo-wrap {
+  grid-area: photo;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -576,58 +598,49 @@ a:hover {
 .identity {
   font-size: 17.5px;
   color: var(--subtle);
-  margin-bottom: 14px;
+  margin: 0;
   font-weight: 500;
   line-height: 1.5;
 }
 
 .about-line {
-  max-width: 760px;
-  margin-top: 14px;
+  max-width: 72ch;
+  margin: 0;
   color: var(--text);
   font-size: 16px;
   line-height: 1.68;
   text-wrap: pretty;
 }
 
-/* Focus List */
-.focus-list {
-  margin: 16px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
+.about-line a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--link-border-hover);
+  text-underline-offset: 3px;
 }
 
-.focus-list li {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--chip-text);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  border: 1px solid transparent;
-  transition: var(--transition-fast);
+.about-line a:hover {
+  text-decoration-color: currentColor;
 }
 
-.focus-list li:hover {
-  border-color: var(--line);
-  background: var(--card);
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
 }
 
 /* Links */
 .links {
-  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* CV Download Accent Pill */
 .pill-link.pill-link-accent {
+  background: var(--link);
+  color: var(--on-link);
   border-color: var(--link);
   font-weight: 600;
 }
@@ -635,7 +648,8 @@ a:hover {
 .pill-link.pill-link-accent:hover,
 .pill-link.pill-link-accent:focus-visible {
   border-color: var(--link-hover);
-  background: var(--link-bg-hover);
+  color: var(--on-link);
+  background: var(--link-hover);
 }
 
 .pill-link.pill-link-accent svg {
@@ -655,11 +669,11 @@ a:hover {
 }
 
 .pill-link {
-  padding: 6px 16px;
-  border: 1px solid var(--link);
+  padding: 7px 12px;
+  border: 1px solid var(--link-border);
   background: var(--link-bg);
-  color: var(--link);
-  font-size: 14.5px;
+  color: var(--link-hover);
+  font-size: 14px;
   line-height: 1.5;
   box-shadow: var(--soft-shadow);
 }
@@ -674,6 +688,7 @@ a:hover {
 
 .mini-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 10px;
@@ -683,7 +698,7 @@ a:hover {
   padding: 4px 12px;
   border: 1px solid var(--line);
   background: var(--chip);
-  color: var(--link);
+  color: var(--link-hover);
   font-size: 13.5px;
   line-height: 1.45;
 }
@@ -745,23 +760,39 @@ a:hover {
   font-weight: 700;
 }
 
-.tag {
-  display: inline-block;
-  margin: 8px 8px 0 0;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--chip-text);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  border: 1px solid transparent;
-  transition: var(--transition-fast);
+.paper-content {
+  min-width: 0;
 }
 
-.tag:hover {
-  border-color: var(--line);
-  background: var(--card);
+.paper-content .item-title {
+  margin-bottom: 0;
+  text-wrap: pretty;
+}
+
+.paper-content .item-title a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.paper-content .item-title a:hover {
+  color: var(--link);
+}
+
+.paper-content .muted {
+  margin-top: 4px;
+}
+
+.paper-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.publication-card:target .item-title a {
+  color: var(--link);
 }
 
 /* Publication topic filter (chips rendered from data/content.js) */
@@ -798,7 +829,7 @@ a:hover {
 
 .pub-filter.active {
   background: var(--link);
-  color: #fff;
+  color: var(--on-link);
   border-color: var(--link);
 }
 
@@ -806,12 +837,13 @@ a:hover {
 .pub-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  align-items: flex-start;
+  gap: 12px 20px;
+  margin-bottom: 24px;
 }
 
 .pub-toolbar .pub-filters {
+  flex: 1 1 420px;
   margin: 0;
 }
 
@@ -841,8 +873,8 @@ a:hover {
 /* Publication Card */
 .publication-card {
   display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 26px;
+  grid-template-columns: minmax(152px, 22%) minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
@@ -858,8 +890,8 @@ a:hover {
 }
 
 .publication-cover-wrap {
-  width: 250px;
-  height: 150px;
+  width: 100%;
+  height: 144px;
   border-radius: 16px;
   background: var(--asset-bg);
   border: 1px solid var(--asset-line);
@@ -928,7 +960,7 @@ a:hover {
 /* Projects Grid */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1203,12 +1235,6 @@ details[open] summary {
   min-height: 214px;
 }
 
-.section-note {
-  color: var(--muted);
-  font-size: 14.5px;
-  margin: 0 0 10px;
-  font-style: italic;
-}
 
 .post-list {
   margin: 0;
@@ -1459,12 +1485,12 @@ details[open] summary {
 
 .news-date {
   flex-shrink: 0;
-  min-width: 80px;
+  min-width: 124px;
+  font-variant-numeric: tabular-nums;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--link);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .news-text {
@@ -1505,8 +1531,9 @@ details[open] summary {
 
 /* BibTeX Copy Button */
 /* Expandable BibTeX (native <details>): click the chip to reveal the citation. */
-.bibtex {
-  margin-top: 10px;
+.bibtex[open] {
+  flex-basis: 100%;
+  min-width: 0;
 }
 
 .bibtex-summary {
@@ -1556,7 +1583,7 @@ details[open] summary {
 
 .bibtex-text {
   margin: 0;
-  padding: 14px 16px;
+  padding: 46px 16px 14px;
   max-height: 260px;
   overflow: auto;
   font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
@@ -1789,6 +1816,23 @@ details[open] summary {
   }
 }
 
+/* Reserve the gutter for the desktop controls and mascot. */
+@media screen and (min-width: 821px) and (max-width: 1159px) {
+  .container {
+    padding-inline: 62px 78px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1520px) {
+  #waifu {
+    scale: clamp(0.34, calc((100vw - 916px) / 560px), 1);
+  }
+}
+
 /* Responsive Media Queries */
 @media (max-width: 960px) {
   .project-grid {
@@ -1830,12 +1874,65 @@ details[open] summary {
 }
 
 @media (max-width: 820px) {
-  .container {
-    padding: 24px 16px 48px;
+  html {
+    scroll-padding-top: 12px;
   }
 
-  .top-nav {
-    display: none;
+  .container {
+    padding: 16px 16px 48px;
+  }
+
+  .utility-controls {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    z-index: 101;
+    right: 16px;
+    top: 16px;
+  }
+
+  .utility-controls > button {
+    position: static;
+    width: 36px;
+    height: 36px;
+  }
+
+  .top-nav,
+  .top-nav.nav-idle-hidden {
+    position: relative;
+    align-items: stretch;
+    gap: 10px;
+    flex-direction: column;
+    padding: 0;
+    margin-bottom: 12px;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .top-nav.scrolled {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .nav-name {
+    align-self: flex-start;
+    line-height: 36px;
+  }
+
+  .nav-links {
+    gap: 0 clamp(12px, 3.2vw, 22px);
+    padding: 2px 0;
+  }
+
+  .nav-links a {
+    flex: none;
+    padding: 6px 1px;
+  }
+
+  .nav-links a:focus-visible {
+    outline-offset: -1px;
   }
 
   .card {
@@ -1844,29 +1941,35 @@ details[open] summary {
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "heading photo"
+      "about   about"
+      "links   links";
+    gap: 16px;
+  }
+
+  .hero-heading {
+    align-self: center;
   }
 
   .profile-photo-wrap {
-    justify-self: center;
-    width: fit-content;
+    border-width: 2px;
+    border-radius: 12px;
   }
 
   .profile-photo {
-    width: 158px;
-    height: 200px;
+    width: clamp(74px, 20vw, 120px);
+    height: auto;
   }
 
   .publication-card {
-    grid-template-columns: 1fr;
     gap: 16px;
     align-items: start;
   }
 
   .publication-cover-wrap {
-    width: 100%;
-    height: 210px;
+    height: 120px;
   }
   
   .theme-toggle-btn {
@@ -1946,8 +2049,70 @@ details[open] summary {
     max-width: min(260px, calc(100vw - 96px));
   }
 
+  .publication-card {
+    display: block;
+  }
+
   .publication-cover-wrap {
-    height: 180px;
+    width: 66px;
+    height: 66px;
+    float: right;
+    margin: 2px 0 6px 12px;
+    border-radius: 10px;
+  }
+
+  .publication-cover.logo-cover {
+    padding: 5px;
+  }
+
+  .publication-cover-text {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding: 22px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(24px, 6.9vw, 32px);
+  }
+
+  .hero .identity {
+    font-size: 14px;
+    line-height: 1.48;
+  }
+
+  .hero .links {
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  .hero .pill-link {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+
+  .pub-filters {
+    gap: 6px;
+  }
+
+  .pub-filter {
+    padding: 5px 9px;
+  }
+
+  .download-bib-btn {
+    margin-inline: 0 auto;
+  }
+}
+
+@media (max-width: 370px) {
+  .utility-controls {
+    gap: 3px;
+    right: 10px;
+  }
+
+  .nav-name {
+    font-size: 14px;
   }
 }
 
@@ -2762,6 +2927,7 @@ html.effects-lite .effects-toggle-btn .effects-full-icon {
   #back-to-top,
   .skip-link,
   .top-nav,
+  .utility-controls,
   .pub-toolbar,
   .bibtex,
   .footer {

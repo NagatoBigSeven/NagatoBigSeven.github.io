@@ -17,6 +17,7 @@ window.TAGS = {
   multiAgent: { en: 'Multi-Agent Systems', zh: '多智能体系统' },
   heterogeneousCatalysis: { en: 'Heterogeneous Catalysis', zh: '异相催化' },
   digitalTwin: { en: 'Digital Twin', zh: '数字孪生' },
+  labSafety: { en: 'Laboratory Safety', zh: '实验室安全' },
   llm: { en: 'Large Language Models', zh: '大语言模型' },
   aiAgent: { en: 'AI Agent', zh: 'AI 智能体' },
   materialsScience: { en: 'Materials Science', zh: '材料科学' },
@@ -28,7 +29,7 @@ window.PUBLICATIONS = [
   {
     id: 'chemtriage',
     date: '2026-11-27',
-    updated: '2026-11-30',
+    updated: '2026-12-14',
     year: 2026,
     type: 'preprint',
     cover: { img: 'assets/chemtriage-logo.webp', alt: 'ChemTriage logo' },
@@ -44,26 +45,26 @@ window.PUBLICATIONS = [
     ],
     authorsHtml: '<span class="me">Zongmin Zhang</span>, Kexiang Hao, Xinyi Liu, and Lixue Cheng',
     venue: {
-      en: 'arXiv preprint arXiv:2611.37553, 2026. Submitted to AI for Science (IOP Publishing).',
-      zh: 'arXiv 预印本 arXiv:2611.37553, 2026。已投稿至 AI for Science (IOP Publishing)。'
+      en: 'Preprint · arXiv:2611.37553 · 2026',
+      zh: '预印本 · arXiv:2611.37553 · 2026'
     },
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2611.37553' },
       { label: 'GitHub', href: 'https://github.com/AI4QC/ChemTriage' }
     ],
-    tags: ['llm', 'multiAgent', 'chemistry'],
+    tags: ['labSafety', 'llm', 'multiAgent'],
     bibtex: '@article{zhang2026chemtriage,\n  title={ChemTriage: Pre-Execution Feasibility and Safety Review of Chemical Synthesis Plans with Large Language Models},\n  author={Zhang, Zongmin and Hao, Kexiang and Liu, Xinyi and Cheng, Lixue},\n  journal={arXiv preprint arXiv:2611.37553},\n  year={2026}\n}'
   },
   {
     id: 'adsmind',
-    date: '2026-06-18',
-    updated: '2026-12-04',
+    date: '2026-06-17',
+    updated: '2026-12-14',
     year: 2026,
     type: 'preprint',
     cover: { img: 'assets/adsmind-logo.webp', alt: 'AdsMind logo' },
     title: {
       en: 'AdsMind: A Physics-Grounded Multi-Agent System for Self-Correcting Discovery of Adsorption Configurations on Heterogeneous Catalyst Surfaces',
-      zh: 'AdsMind：用于异相催化剂表面吸附构型的自校正发现的基于物理的多智能体系统'
+      zh: 'AdsMind：结合物理反馈与自我纠错的多智能体系统，用于探索异相催化剂表面的吸附构型'
     },
     authors: [
       "Zongmin Zhang",
@@ -78,8 +79,8 @@ window.PUBLICATIONS = [
     ],
     authorsHtml: '<span class="me">Zongmin Zhang</span>, Yuyang Lou, Bowen Zhang, Junwu Chen, Ryo Kuroki, Xuan Vu Nguyen, Edvin Fako, Lixue Cheng, and Philippe Schwaller',
     venue: {
-      en: 'arXiv preprint arXiv:2606.19152, 2026. Resubmitted to Machine Learning: Science and Technology after moderate revision.',
-      zh: 'arXiv 预印本 arXiv:2606.19152, 2026。完成中修后已返投 Machine Learning: Science and Technology。'
+      en: 'Preprint · arXiv:2606.19152v2 · 2026. Resubmitted to Machine Learning: Science and Technology after moderate revision.',
+      zh: '预印本 · arXiv:2606.19152v2 · 2026。完成中修后已返投 Machine Learning: Science and Technology。'
     },
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2606.19152' },
@@ -90,14 +91,14 @@ window.PUBLICATIONS = [
   },
   {
     id: 'catdt',
-    date: '2026-06-04',
-    updated: '2026-10-24',
+    date: '2026-06-03',
+    updated: '2026-12-14',
     year: 2026,
     type: 'preprint',
     cover: { text: 'CatDT' },
     title: {
       en: 'Autonomous Heterogeneous Catalyst Discovery with a Self-Evolving Multi-Agent Digital Twin',
-      zh: '基于自进化多智能体数字孪生的自主异相催化剂发现'
+      zh: '用自演化多智能体数字孪生系统自主发现异相催化剂'
     },
     authors: [
       "Zhilong Song",
@@ -106,8 +107,8 @@ window.PUBLICATIONS = [
     ],
     authorsHtml: 'Zhilong Song, <span class="me">Zongmin Zhang</span>, and Lixue Cheng',
     venue: {
-      en: 'arXiv preprint arXiv:2606.05050, 2026. Resubmitted to Nature Communications after major revision.',
-      zh: 'arXiv 预印本 arXiv:2606.05050, 2026。完成大修后已返投 Nature Communications。'
+      en: 'Preprint · arXiv:2606.05050v2 · 2026. Resubmitted to Nature Communications after major revision.',
+      zh: '预印本 · arXiv:2606.05050v2 · 2026。完成大修后已返投 Nature Communications。'
     },
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2606.05050' },
@@ -118,8 +119,8 @@ window.PUBLICATIONS = [
   },
   {
     id: 'llm-hackathon',
-    date: '2026-05-05',
-    updated: '2026-10-24',
+    date: '2026-05-04',
+    updated: '2026-12-14',
     year: 2026,
     type: 'preprint',
     cover: { img: 'assets/logo-llm-hackathon.webp', alt: 'LLM hackathon logo' },
@@ -485,8 +486,8 @@ window.PUBLICATIONS = [
     ],
     authorsHtml: 'Aritra Roy et al. (including <span class="me">Zongmin Zhang</span>)',
     venue: {
-      en: 'arXiv preprint arXiv:2605.03205, 2026.',
-      zh: 'arXiv 预印本 arXiv:2605.03205, 2026。'
+      en: 'Community report · arXiv:2605.03205 · 2026',
+      zh: '社区报告 · arXiv:2605.03205 · 2026'
     },
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2605.03205' },
@@ -527,28 +528,28 @@ window.NEWS = [
   {
     date: { en: 'Dec 4, 2026', zh: '2026年12月4日' },
     html: {
-      en: 'Our paper <strong>AdsMind</strong> (<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>) has been resubmitted to <strong>Machine Learning: Science and Technology</strong> after moderate revision.',
-      zh: '我们的论文 <strong>AdsMind</strong>（<a href="https://arxiv.org/abs/2606.19152" target="_blank" rel="noopener noreferrer">arXiv</a>）已完成中修并返投 <strong>Machine Learning: Science and Technology</strong>。'
+      en: 'We resubmitted <a href="https://arxiv.org/abs/2606.19152v2" target="_blank" rel="noopener noreferrer"><strong>AdsMind</strong></a> to <em>Machine Learning: Science and Technology</em> after moderate revision. The revised preprint appeared on December 1.',
+      zh: '<a href="https://arxiv.org/abs/2606.19152v2" target="_blank" rel="noopener noreferrer"><strong>AdsMind</strong></a> 完成中修，已交回 <em>Machine Learning: Science and Technology</em>。第二版预印本于 12 月 1 日上线。'
     }
   },
   {
     date: { en: 'Nov 30, 2026', zh: '2026年11月30日' },
     html: {
-      en: 'Our paper <strong>ChemTriage</strong> is now available on <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer">arXiv</a> and submitted to <strong>AI for Science</strong> (IOP Publishing).',
-      zh: '我们的论文 <strong>ChemTriage</strong> 现已在 <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer">arXiv</a> 上线，并已投稿至 <strong>AI for Science</strong>（IOP Publishing）。'
+      en: 'We released <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer"><strong>ChemTriage</strong></a>, a study of how AI agents check synthesis plans against local lab records. The <a href="https://github.com/AI4QC/ChemTriage" target="_blank" rel="noopener noreferrer">code and evaluation data</a> are public.',
+      zh: '我们发布了 <a href="https://arxiv.org/abs/2611.37553" target="_blank" rel="noopener noreferrer"><strong>ChemTriage</strong></a> 预印本，研究智能体如何对照实验室记录核查合成方案。<a href="https://github.com/AI4QC/ChemTriage" target="_blank" rel="noopener noreferrer">代码和评测数据</a>已公开。'
     }
   },
   {
     date: { en: 'Nov 28, 2026', zh: '2026年11月28日' },
     html: {
-      en: 'Received the <strong>Outstanding Volunteer Award</strong> from the <strong>Hong Kong Tsingtao Association (HKQDA)</strong>.',
+      en: 'I received the <strong>Outstanding Volunteer Award</strong> from the <strong>Hong Kong Tsingtao Association (HKQDA)</strong>.',
       zh: '荣获<strong>香港青岛同乡联谊会（HKQDA）优秀义工奖</strong>。'
     }
   },
   {
     date: { en: 'Nov 20, 2026', zh: '2026年11月20日' },
     html: {
-      en: 'Awarded the <strong>Bronze Award</strong> in the <strong>2026 Tai Shan Student Scholarship</strong> (Tai Shan Student Foundation).',
+      en: 'I received the <strong>Bronze Award</strong> in the <strong>2026 Tai Shan Student Scholarship</strong> from the Tai Shan Student Foundation.',
       zh: '荣获<strong>2026年度「泰山学子奖学金」铜奖</strong>（泰山学子基金）。'
     }
   },
@@ -787,8 +788,8 @@ window.RESEARCH = [
       "zh": "2025年9月 - 2026年1月"
     },
     "title": {
-      "en": "Semester Project Student, Laboratory of Artificial Chemical Intelligence (LIAC), EPFL. Supervisors: Prof. Philippe Schwaller and Dr. Edvin Fako.",
-      "zh": "学期项目学生，瑞士洛桑联邦理工学院 (EPFL) 人工化学智能实验室 (LIAC)。导师：Philippe Schwaller 教授与 Edvin Fako 博士。"
+      "en": "Semester Project Student, EPFL Laboratory of Artificial Chemical Intelligence (LIAC). I worked on adsorption geometries with Prof. Philippe Schwaller and Dr. Edvin Fako. Project grade: 6/6.",
+      "zh": "学期项目学生，瑞士洛桑联邦理工学院（EPFL）人工化学智能实验室（LIAC）。在 Philippe Schwaller 教授和 Edvin Fako 博士指导下研究表面吸附构型，项目成绩 6/6。"
     }
   },
   {
@@ -798,8 +799,8 @@ window.RESEARCH = [
       "zh": "2024年6月 - 2026年5月"
     },
     "title": {
-      "en": "HKUST UROP projects in database knowledge discovery, VR user experience assessment, and orbital-based learning for property prediction.",
-      "zh": "香港科技大学本科生研究计划 (UROP) 项目：数据库知识发现、VR用户体验评估以及用于性质预测的基于轨道的学习等。"
+      "en": "HKUST undergraduate research in recommender systems, collaborative virtual reality and orbital-based learning for property prediction.",
+      "zh": "香港科技大学本科生研究计划（UROP）：推荐系统、协作式虚拟现实，以及利用分子轨道信息预测材料性质。"
     }
   }
 ];
@@ -1090,8 +1091,8 @@ window.PROJECTS = [
   {
     "title": "ChemTriage",
     "desc": {
-      "en": "A requirement-ledger workflow with monotone early stopping and selective verification for pre-execution feasibility and safety review of chemical synthesis plans.",
-      "zh": "一个结合单调早停与选择性核验的需求账本工作流，用于化学合成方案执行前的可行性与安全性审查。"
+      "en": "I built the software that checks each requirement in a synthesis plan against a laboratory record. We tested how agents respond when a single entry changes or goes missing.",
+      "zh": "我开发的软件会逐项核对合成方案与实验室记录。我们在每组案例中只改动一条记录，观察智能体能否分辨证据充足、缺失或矛盾。"
     },
     "links": [
       {
@@ -1103,8 +1104,8 @@ window.PROJECTS = [
   {
     "title": "AdsMind",
     "desc": {
-      "en": "A closed-loop, physics-grounded multi-agent system for autonomous adsorption-configuration discovery on heterogeneous catalyst surfaces.",
-      "zh": "一个用于异相催化剂表面吸附构型的自主发现的闭环的、基于物理的多智能体系统。"
+      "en": "A low energy can hide a broken bond. I built a feedback loop that checks the molecule after each simulation and uses the result to guide the next placement on the catalyst surface.",
+      "zh": "能量低的构型也可能已经断键。我把键连检查接入吸附构型搜索，让智能体根据每轮模拟结果调整分子在催化剂表面的位置。"
     },
     "links": [
       {
@@ -1114,10 +1115,30 @@ window.PROJECTS = [
     ]
   },
   {
+    "title": "CatDT",
+    "desc": {
+      "en": "CatDT models a working catalyst from its crystal structure and a reaction description. I ran coding-agent baselines and ablations to test which chemical tools mattered.",
+      "zh": "CatDT 从晶体结构和反应描述出发，模拟催化剂在反应条件下的行为。我负责运行编程智能体基线和消融实验，检验哪些化学工具真正起作用。"
+    },
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/AI4QC/catdt-gs" }
+    ]
+  },
+  {
+    "title": "AdsKRK",
+    "desc": {
+      "en": "At EPFL, I extended this hackathon prototype with a planner and a critic. One proposes where to place a molecule on a surface, and the other checks the geometry.",
+      "zh": "在 EPFL，我为这个黑客松原型加入了规划和评估两个智能体。一个提出分子在表面的吸附位置，另一个检查构型是否合理。"
+    },
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/schwallergroup/llm_adsorbate" }
+    ]
+  },
+  {
     "title": "SciExchange",
     "desc": {
-      "en": "A prototype platform for discovering, exchanging, and reusing experimental data across laboratories, combining consistency checks for electrocatalysis and battery data, matching by experimental conditions, and signed approval from both lab leads.",
-      "zh": "一个帮助实验室发现、交换和复用实验数据的平台原型，结合电催化与电池数据的一致性检查、实验条件匹配和双方负责人签名审批。"
+      "en": "I led a team of three at the OSI Hackathon. We built a prototype that flags inconsistent measurements and matches laboratories working under similar experimental conditions.",
+      "zh": "我在 OSI 黑客松带领三人团队开发了这个实验数据共享原型。它能标出不一致的测量数据，并按实验条件匹配合作实验室。"
     },
     "links": [
       {
@@ -1129,8 +1150,8 @@ window.PROJECTS = [
   {
     "title": "eBPF-LLM NetSentinel",
     "desc": {
-      "en": "An intelligent network threat-detection system combining eBPF/XDP enforcement, LLM-driven analysis, and human-in-the-loop (HITL) validation.",
-      "zh": "一个结合 eBPF/XDP 执行、LLM 驱动分析和人在回路 (HITL) 验证的智能网络威胁检测系统。"
+      "en": "Our EPFL operating systems project pairs eBPF/XDP network monitoring with language-model analysis and human review.",
+      "zh": "我们在 EPFL 的操作系统课程项目中结合 eBPF/XDP 网络监测、语言模型分析与人工复核，识别网络威胁。"
     },
     "links": [
       {
@@ -1142,8 +1163,8 @@ window.PROJECTS = [
   {
     "title": "PSC-Copilot",
     "desc": {
-      "en": "A generative-AI (GenAI) examiner and practice assistant for Cantonese-speaking Putonghua Shuiping Ceshi (PSC) examinees. Team Leader. Finalist Award (Team Category), HKUST GenAI Hackathon Competition on a Putonghua Web Tool (Prize: HK$800 per team), Mar 2026.",
-      "zh": "一个面向以广东话为母语的普通话水平测试 (PSC) 考生的生成式人工智能 (GenAI) 考官与练习助手。担任队长，获香港科技大学普通话网络工具生成式人工智能黑客松竞赛决赛入围奖（团体组），奖金每队HK$800，2026年3月。"
+      "en": "I led the team behind this pronunciation coach for Cantonese speakers preparing for the Putonghua proficiency test. It won a team finalist award at the HKUST GenAI Hackathon.",
+      "zh": "我带队开发了这款普通话发音练习工具，帮助以粤语为母语的考生准备普通话水平测试。项目获香港科技大学 GenAI 黑客松团队决赛入围奖。"
     },
     "links": [
       {
