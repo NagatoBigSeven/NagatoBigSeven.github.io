@@ -2080,6 +2080,7 @@ details[open] summary {
   .hero .identity {
     font-size: 14px;
     line-height: 1.48;
+    text-wrap: balance;
   }
 
   .hero .links {
@@ -2113,6 +2114,23 @@ details[open] summary {
 
   .nav-name {
     font-size: 14px;
+  }
+
+  .nav-links {
+    column-gap: 9px;
+  }
+
+  .hero {
+    padding-inline: 16px;
+    column-gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 6.6vw, 24px);
+  }
+
+  .profile-photo {
+    width: 64px;
   }
 }
 
