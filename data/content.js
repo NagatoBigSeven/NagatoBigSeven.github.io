@@ -486,8 +486,8 @@ window.PUBLICATIONS = [
     ],
     authorsHtml: 'Aritra Roy et al. (including <span class="me">Zongmin Zhang</span>)',
     venue: {
-      en: 'Community report · arXiv:2605.03205 · 2026',
-      zh: '社区报告 · arXiv:2605.03205 · 2026'
+      en: 'arXiv preprint arXiv:2605.03205, 2026.',
+      zh: 'arXiv 预印本 arXiv:2605.03205, 2026。'
     },
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2605.03205' },
@@ -626,8 +626,8 @@ window.NEWS = [
   {
     date: { en: 'May 5, 2026', zh: '2026年5月5日' },
     html: {
-      en: 'Community report from the <strong>2025 LLM Hackathon for Applications in Materials Science &amp; Chemistry</strong> published on <a href="https://arxiv.org/abs/2605.03205" target="_blank" rel="noopener noreferrer">arXiv</a>.',
-      zh: '来自<strong>2025年材料科学与化学应用大语言模型 (LLM) 黑客松</strong>的社区报告现已在 <a href="https://arxiv.org/abs/2605.03205" target="_blank" rel="noopener noreferrer">arXiv</a> 上线。'
+      en: 'The preprint from the <strong>2025 LLM Hackathon for Applications in Materials Science &amp; Chemistry</strong> is now available on <a href="https://arxiv.org/abs/2605.03205" target="_blank" rel="noopener noreferrer">arXiv</a>.',
+      zh: '来自<strong>2025年材料科学与化学应用大语言模型 (LLM) 黑客松</strong>的预印本现已在 <a href="https://arxiv.org/abs/2605.03205" target="_blank" rel="noopener noreferrer">arXiv</a> 上线。'
     }
   },
   {
@@ -1127,8 +1127,8 @@ window.PROJECTS = [
   {
     "title": "AdsKRK",
     "desc": {
-      "en": "At EPFL, I extended this hackathon prototype with a planner and a critic. One proposes where to place a molecule on a surface, and the other checks the geometry.",
-      "zh": "在 EPFL，我为这个黑客松原型加入了规划和评估两个智能体。一个提出分子在表面的吸附位置，另一个检查构型是否合理。"
+      "en": "AdsKRK uses a large language model to search for adsorption geometries on catalyst surfaces.",
+      "zh": "用大语言模型搜索分子在催化剂表面的吸附构型。"
     },
     "links": [
       { "label": "GitHub", "href": "https://github.com/schwallergroup/llm_adsorbate" }
@@ -1137,8 +1137,8 @@ window.PROJECTS = [
   {
     "title": "SciExchange",
     "desc": {
-      "en": "I led a team of three at the OSI Hackathon. We built a prototype that flags inconsistent measurements and matches laboratories working under similar experimental conditions.",
-      "zh": "我在 OSI 黑客松带领三人团队开发了这个实验数据共享原型。它能标出不一致的测量数据，并按实验条件匹配合作实验室。"
+      "en": "I led a team of three at the OSI Hackathon. In our demo, one lab trades electrocatalysis data for another lab’s battery cycling records. SciExchange checks reported Faradaic efficiencies against the measured product amounts and charge passed. Both lab heads must sign off before either lab can download the data.",
+      "zh": "我在 OSI 黑客松带领三人团队开发了实验数据交换原型。演示中，一家实验室用电催化数据换取另一家的电池循环数据。系统根据产物量和电荷量复核法拉第效率。双方实验室负责人签字后，系统才开放下载。"
     },
     "links": [
       {
@@ -1163,8 +1163,8 @@ window.PROJECTS = [
   {
     "title": "PSC-Copilot",
     "desc": {
-      "en": "I led the team behind this pronunciation coach for Cantonese speakers preparing for the Putonghua proficiency test. It won a team finalist award at the HKUST GenAI Hackathon.",
-      "zh": "我带队开发了这款普通话发音练习工具，帮助以粤语为母语的考生准备普通话水平测试。项目获香港科技大学 GenAI 黑客松团队决赛入围奖。"
+      "en": "A generative-AI (GenAI) examiner and practice assistant for Cantonese-speaking Putonghua Shuiping Ceshi (PSC) examinees. Team Leader. Finalist Award (Team Category), HKUST GenAI Hackathon Competition on a Putonghua Web Tool (Prize: HK$800 per team), Mar 2026.",
+      "zh": "一个面向以广东话为母语的普通话水平测试 (PSC) 考生的生成式人工智能 (GenAI) 考官与练习助手。担任队长，获香港科技大学普通话网络工具生成式人工智能黑客松竞赛决赛入围奖（团体组），奖金每队HK$800，2026年3月。"
     },
     "links": [
       {

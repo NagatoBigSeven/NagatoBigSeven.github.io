@@ -485,6 +485,7 @@ body {
   grid-template-areas:
     "heading photo"
     "about   photo"
+    "interests interests"
     "links   links";
   gap: 18px 48px;
   align-items: center;
@@ -612,15 +613,33 @@ a:hover {
   text-wrap: pretty;
 }
 
-.about-line a {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--link-border-hover);
-  text-underline-offset: 3px;
+/* Focus List */
+.focus-list {
+  grid-area: interests;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
 }
 
-.about-line a:hover {
-  text-decoration-color: currentColor;
+.focus-list li {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  transition: var(--transition-fast);
+}
+
+.focus-list li:hover {
+  border-color: var(--line);
+  background: var(--card);
 }
 
 :focus-visible {
@@ -1945,6 +1964,7 @@ details[open] summary {
     grid-template-areas:
       "heading photo"
       "about   about"
+      "interests interests"
       "links   links";
     gap: 16px;
   }

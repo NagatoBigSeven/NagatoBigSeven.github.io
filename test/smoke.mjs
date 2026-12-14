@@ -123,21 +123,29 @@ try {
   check('each publication has an expandable BibTeX disclosure with unambiguous icons', (await q("(function(){var ds=document.querySelectorAll('#pub-list details.bibtex');return ds.length===4 && [].every.call(ds,function(d){var p=d.querySelector('.bibtex-text');var s=d.querySelector('.bibtex-summary');var c=d.querySelector('.bibtex-copy');return !!p && p.textContent.trim().indexOf('@')===0 && !!s.querySelector('.bibtex-toggle-icon') && !s.querySelector('.bibtex-copy-icon') && !!c.querySelector('.bibtex-copy-icon') && !!c.querySelector('.bibtex-copy-label');});})()")) === true);
   check('news rendered (all 20 items, 16 behind show-more)', (await q("document.querySelectorAll('#news-list .news-item').length===20 && document.querySelectorAll('#news-list .news-hidden').length===16")) === true);
   check('topic filter shows only matching papers', (await q("(function(){var b=document.querySelector('#pub-filters [data-filter=\\\"digitalTwin\\\"]');if(!b)return -1;b.click();var vis=[].filter.call(document.querySelectorAll('#pub-list .publication-card'),function(c){return c.style.display!=='none';}).length;var all=document.querySelector('#pub-filters [data-filter=\\\"all\\\"]');if(all)all.click();return vis;})()")) === 1);
-  check('hero links reveal the target paper even after filtering', await q(`(() => {
-    const links = [...document.querySelectorAll('.about-line a[href^="#paper-"]')];
-    const digitalTwin = document.querySelector('#pub-filters [data-filter="digitalTwin"]');
-    digitalTwin.click();
-    const selected = digitalTwin.getAttribute('aria-pressed') === 'true';
-    const link = links.find(item => item.hash === '#paper-chemtriage');
-    if (!link || links.length !== 3) return false;
-    link.click();
-    const visible = links.every(item => document.getElementById(item.hash.slice(1))?.offsetWidth > 0);
-    return selected && visible && document.querySelector('#pub-filters [data-filter="all"]').getAttribute('aria-pressed') === 'true';
+  check('both languages show the original profile, five interests and the Hackathon preprint', await q(`(() => {
+    const toggle = document.getElementById('lang-toggle');
+    function matches() {
+      const zh = document.documentElement.lang === 'zh';
+      const identity = [...document.querySelectorAll('.hero .identity span')].map(el => el.textContent);
+      const interests = [...document.querySelectorAll('.focus-list li')];
+      return identity[0] === (zh ? '香港科技大学 计算机科学 本科生' : 'HKUST Computer Science Undergraduate') &&
+        identity[1] === (zh ? 'AI for Science 研究者' : 'AI for Science Researcher') &&
+        document.querySelector('.about-line').textContent.includes('AutoResearch') &&
+        interests.length === 5 && interests.every(el => el.offsetWidth > 0 && el.textContent.trim()) &&
+        document.querySelector('#paper-llm-hackathon .muted').textContent.includes(
+          zh ? 'arXiv 预印本 arXiv:2605.03205' : 'arXiv preprint arXiv:2605.03205');
+    }
+    const first = matches();
+    toggle.click();
+    const second = matches();
+    toggle.click();
+    return first && second;
   })()`));
   check('BibTeX disclosure opens and copy keeps its icon', (await q("(function(){var d=document.querySelector('#pub-list details.bibtex');if(!d)return false;try{d.open=true;var b=d.querySelector('.bibtex-copy');var icon=b&&b.querySelector('.bibtex-copy-icon');if(!b||!icon)return false;b.click();return d.open===true && b.querySelector('.bibtex-copy-icon')===icon;}catch(e){return false;}})()")) === true);
   check('Download-all-BibTeX button works', (await q("(function(){var b=document.getElementById('download-all-bib');if(!b)return false;try{b.click();return true;}catch(e){return false;}})()")) === true);
   check('publication ScholarlyArticle JSON-LD injected', (await q("(function(){var s=document.getElementById('pubs-jsonld');if(!s)return false;try{var a=JSON.parse(s.textContent);return a.length===4 && a[0]['@type']==='ScholarlyArticle';}catch(e){return false;}})()")) === true);
-  check('community report exports canonical authors rather than the display abbreviation', (await q("(function(){var a=JSON.parse(document.getElementById('pubs-jsonld').textContent)[3].author;var b=window.PUBLICATIONS[3].bibtex;return a.length===353 && a[0].name==='Aritra Roy' && a[346].name==='Zongmin Zhang' && a[352].name==='Ben Blaiszik' && a.every(function(x){return !/et al|including|others/.test(x.name);}) && b.includes('Zhang, Zongmin') && !b.includes('and others');})()")) === true);
+  check('Hackathon preprint exports canonical authors rather than the display abbreviation', (await q("(function(){var a=JSON.parse(document.getElementById('pubs-jsonld').textContent)[3].author;var b=window.PUBLICATIONS[3].bibtex;return a.length===353 && a[0].name==='Aritra Roy' && a[346].name==='Zongmin Zhang' && a[352].name==='Ben Blaiszik' && a.every(function(x){return !/et al|including|others/.test(x.name);}) && b.includes('Zhang, Zongmin') && !b.includes('and others');})()")) === true);
   check('preparation manuscripts remain separate and contribution paragraphs are removed', (await q("(function(){var ms=document.querySelectorAll('#manuscript-list .manuscript-item');return ms.length===2 && document.querySelectorAll('#pub-list .highlight').length===0 && !document.querySelector('#manuscript-list .bibtex, #manuscript-list .cite-badge, #manuscript-list a') && window.PUBLICATIONS.length===4;})()")) === true);
   check('preparation titles and status switch languages together', (await q("(function(){var b=document.getElementById('lang-toggle');var title=document.querySelector('[data-i18n=\"section.manuscripts\"]');function text(){return title.textContent+' '+document.getElementById('manuscript-list').textContent;}var first=text();b.click();var second=text();b.click();return first!==second && (first+second).includes('Manuscripts in Preparation') && (first+second).includes('准备中的论文') && (first+second).includes('In preparation, 2026.') && (first+second).includes('准备中，2026年。');})()")) === true);
   const citations = JSON.parse(readFileSync(join(ROOT, 'data/citations.json'), 'utf8'));

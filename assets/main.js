@@ -1111,17 +1111,6 @@ if (window.innerWidth > 768) {
     });
   }
 
-  // An in-page link can target a paper currently hidden by a topic filter.
-  document.querySelector('.hero').addEventListener('click', function (event) {
-    var link = event.target.closest('a[href^="#paper-"]');
-    if (!link || activeFilter === 'all') return;
-    var paper = document.getElementById(link.hash.slice(1));
-    if (paper && paper.style.display === 'none') {
-      activeFilter = 'all';
-      applyFilter();
-    }
-  });
-
   // News "show more / show less".
   var newsToggle = document.getElementById('news-toggle');
   if (newsToggle) {
@@ -1293,7 +1282,8 @@ if (window.innerWidth > 768) {
     document.documentElement.setAttribute('lang', isZh ? 'zh' : 'en');
     window.dispatchEvent(new CustomEvent('langchanged', { detail: { lang: lang } }));
     syncActionButtons();
-    
+    document.querySelector('.focus-list').setAttribute('aria-label', isZh ? '研究兴趣' : 'Research interests');
+
     // Translate accessibility attributes for buttons and inputs
     var backToTop = document.getElementById('back-to-top');
     if (backToTop) {
@@ -1351,7 +1341,7 @@ if (window.innerWidth > 768) {
   }
 
   // Load i18n data
-  fetch('i18n.json?v=20261214-1')
+  fetch('i18n.json?v=20261214-3')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       i18nData = data;
